@@ -1,0 +1,58 @@
+{
+  "claude-haiku-4-5::how did friday vs. saturday attendance compare for men's hockey?": {
+    "pandas_code": "result = df[df['sport'] == \"Men's Hockey\"].groupby('day_of_week').size().reindex(['Friday', 'Saturday'])",
+    "result_label": "Men's Hockey attendance by day of week (Friday vs. Saturday)",
+    "chart_type": "bar",
+    "x_axis_label": "Day of week",
+    "y_axis_label": "Number of tickets scanned"
+  },
+  "claude-haiku-4-5::break down attendance by ticket type.": {
+    "pandas_code": "result = df['ticket_type_label'].value_counts().sort_values(ascending=False)",
+    "result_label": "Attendance by ticket type",
+    "chart_type": "bar",
+    "x_axis_label": "Ticket type",
+    "y_axis_label": "Number of tickets scanned"
+  },
+  "claude-haiku-4-5::who are the top 10 most loyal fans by number of distinct games attended?": {
+    "pandas_code": "result = df.groupby('fan_label')['game_date'].nunique().sort_values(ascending=False).head(10)",
+    "result_label": "Top 10 most loyal fans by distinct games attended",
+    "chart_type": "bar",
+    "x_axis_label": "Fan",
+    "y_axis_label": "Number of distinct games attended"
+  },
+  "claude-haiku-4-5::how does total attendance compare across each sport this season?": {
+    "pandas_code": "result = df.groupby('sport').size().sort_values(ascending=False)",
+    "result_label": "Total attendance by sport",
+    "chart_type": "bar",
+    "x_axis_label": "Sport",
+    "y_axis_label": "Total tickets scanned"
+  },
+  "claude-haiku-4-5::what percentage of attendees are students vs. non-students overall?": {
+    "pandas_code": "student_count = df['is_student'].sum()\ntotal_count = len(df)\nstudent_pct = (student_count / total_count) * 100\nnon_student_pct = 100 - student_pct\nresult = pd.Series({'Student': student_pct, 'Non-Student': non_student_pct})",
+    "result_label": "Percentage of attendees by student status",
+    "chart_type": "pie",
+    "x_axis_label": "Attendee type",
+    "y_axis_label": "Percentage of total attendance (%)"
+  },
+  "claude-haiku-4-5::show the trend of student attendance share across the season for men's hockey.": {
+    "pandas_code": "mens_hockey = df[df['sport'] == \"Men's Hockey\"].copy()\nmens_hockey['is_student_int'] = mens_hockey['is_student'].astype(int)\ntrend = mens_hockey.groupby('game_date').agg(student_count=('is_student', 'sum'), total_count=('is_student', 'size')).reset_index()\ntrend['student_share'] = (trend['student_count'] / trend['total_count'] * 100).round(1)\nresult = trend[['game_date', 'student_share']].set_index('game_date')['student_share']",
+    "result_label": "Student attendance share (%) by game date for Men's Hockey",
+    "chart_type": "line",
+    "x_axis_label": "Game date",
+    "y_axis_label": "Student attendance share (%)"
+  },
+  "claude-haiku-4-5::which opponent drew the biggest crowd for men's hockey?": {
+    "pandas_code": "result = df[df['sport'] == \"Men's Hockey\"].groupby('opponent').size().sort_values(ascending=False).head(1)",
+    "result_label": "Opponent with largest attendance at Men's Hockey games",
+    "chart_type": "none",
+    "x_axis_label": "Opponent",
+    "y_axis_label": "Total attendance"
+  },
+  "claude-haiku-4-5::what was our no-show rate this season?": {
+    "pandas_code": "result = 'Unable to calculate - data only contains scanned tickets'; result",
+    "result_label": "No-show rate calculation note",
+    "chart_type": "none",
+    "x_axis_label": "",
+    "y_axis_label": ""
+  }
+}

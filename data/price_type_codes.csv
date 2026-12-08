@@ -1,0 +1,35 @@
+code,label,is_student
+A,Adult,False
+AS,Athletic Staff,False
+AYS,Youth/Senior,False
+BLACK,Black Friday Sale,False
+C,Other/Non-Student,False
+CAMP,Camp,False
+CAMPC,Camp Comp,False
+CC,Other/Non-Student,False
+CH,Home Team Comp,False
+CV,Visiting Team Comp,False
+CYBER,Cyber Monday Sale,False
+DEAN,Other/Non-Student,False
+DOGA,Day of Game Adult,False
+DOGS,Day of Game Youth/Senior,False
+FEVO,Group Tickets,False
+FEVO1,Group Tickets,False
+FLASH,Flash Sale,False
+FS,Faculty/Staff,False
+FSO,Other/Non-Student,False
+GR,Group Tickets,False
+GR1,Group Tickets,False
+GR2,Group Tickets,False
+M,Military Discount,False
+MPT,Other/Non-Student,False
+ST,Student,True
+STC,Season Ticket Comp,False
+STEVC,Suite/Victory Club,False
+STM,Other/Non-Student,False
+STN,Season Ticket New,False
+STR,Season Ticket Renewal,False
+VOUC,Donation Voucher,False
+WSPC,Sponsorship Comp,False
+XSTR,Season Ticket Renewal Transfer,False
+Y,Youth,False

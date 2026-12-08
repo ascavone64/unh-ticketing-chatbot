@@ -1,0 +1,19 @@
+# Secrets
+.env
+
+# Real ticketing data: never commit, even anonymized
+UNH Tix*
+*.xps
+data/consolidated*.parquet
+
+# Generated sample data (recreate with scripts/make_sample_data.py)
+data/sample_workbook.xlsx
+
+# Local logs
+logs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
